@@ -1,0 +1,10 @@
+node_modules
+.next
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+# raw source footage stays local; the encoded reel lives in public/media/hero
+/media
+/reference
+# hero video masters / previous reels: kept locally, not deployed (the site uses hero.webm, hero.mp4, hero_poster.jpg)
+/public/media/hero/hero_dec_*
