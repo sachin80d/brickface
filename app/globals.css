@@ -2684,8 +2684,9 @@ button {
   }
   .tabs__tab {
     height: 26px;
-    padding: 0 10px;
+    padding: 0 8px;
     font-size: 10.5px;
+    font-weight: 400;
   }
   .hero__proof {
     gap: 6px;
@@ -2717,6 +2718,106 @@ button {
   .hero__phone svg {
     width: 16px;
     height: 16px;
+  }
+}
+
+/* smaller screens: compact quote form so it fits on a phone screen without long scrolling */
+@media (max-width: 1099px) {
+  .qf {
+    padding: 18px 16px;
+  }
+  .qf__head {
+    margin-bottom: 12px;
+  }
+  .qf__title {
+    font-size: 20px;
+  }
+  .qf__perks {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .qf__perks li {
+    padding: 3px 9px;
+    font-size: 11px;
+  }
+  .qf__perks svg {
+    width: 13px;
+    height: 13px;
+  }
+  .qf__services {
+    margin-bottom: 12px;
+  }
+  .qf__services legend {
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chip span {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .qf__fields,
+  .qf__row {
+    gap: 8px;
+  }
+  .qf__row {
+    grid-template-columns: 1fr 1fr; /* phone + email side by side again */
+  }
+  .ff input {
+    height: 46px;
+    padding: 18px 12px 6px;
+    font-size: 14px;
+  }
+  .ff label {
+    left: 13px;
+    font-size: 14px;
+  }
+  .ff input:focus + label,
+  .ff input:not(:placeholder-shown) + label {
+    top: 12px;
+    font-size: 9.5px;
+  }
+  .switch {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .switch__track {
+    width: 36px;
+    height: 20px;
+  }
+  .switch__track::after {
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+  }
+  .switch input:checked + .switch__track::after {
+    transform: translateX(16px);
+  }
+  .switch__label {
+    font-size: 13px;
+  }
+  .qf__consent {
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 9.5px;
+    line-height: 1.4;
+  }
+  .qf__consent input {
+    width: 14px;
+    height: 14px;
+  }
+  .qf__btn {
+    height: 48px;
+    margin-top: 14px;
+    padding: 0 6px 0 18px;
+    font-size: 14px;
+  }
+  .qf__btn-icon {
+    width: 36px;
+    height: 36px;
   }
 }
 
