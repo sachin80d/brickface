@@ -2641,6 +2641,42 @@ button {
   }
 }
 
+/* smaller screens: the hero video is a full-width band, 50vh tall, at the top.
+   The hero content overlays the lower part of the band, which fades into navy. */
+@media (max-width: 1099px) {
+  .hero {
+    --band: 50vh;
+    min-height: 0;
+    /* content starts 15vh from the top of the hero, overlaying the lower part of the 50vh video —
+       but never under the fixed header (16px top + 106px tall at this width, plus a 16px gap) */
+    padding-top: max(15vh, 138px);
+    background: var(--navy);
+  }
+  .hero__video {
+    width: 100vw;
+    height: var(--band);
+    bottom: auto;
+  }
+  .hero__shade {
+    height: var(--band);
+    bottom: auto;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0.05) 30%,
+      rgba(1, 39, 74, 0.55) 70%,
+      var(--navy) 100%
+    );
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    /* phones: header is 8px top + 76px tall; keep a 16px gap below it */
+    padding-top: max(15vh, 100px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sticker__ring {
     animation: none;
