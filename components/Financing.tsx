@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ArrowRight } from "./icons";
 
 // Ported from brickface.com's financing section (copy, link and icon as published there; photo supplied for the new site).
+// The photo is the section background (see .fin in globals.css).
 const FINANCING_HREF = "https://www.brickface.com/financing";
 
 export default function Financing() {
@@ -23,16 +23,6 @@ export default function Financing() {
           </a>
         </div>
 
-        <div className="fin__media">
-          <Image
-            src="/financing/financing.jpg"
-            alt="Homeowners shaking hands with a financing advisor"
-            width={1400}
-            height={935}
-            sizes="(min-width: 900px) 640px, 100vw"
-            className="fin__img"
-          />
-        </div>
       </div>
     </section>
   );

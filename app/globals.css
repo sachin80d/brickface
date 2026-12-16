@@ -1412,13 +1412,32 @@ button {
 /* ---------- Financing (ported from brickface.com) ---------- */
 /* full-bleed band in Brickface navy; all text white */
 .fin {
+  /* below 1280px: photo band on top — the photo's own 16:9 shape (56.25vw) up to 460px, cropped
+     around the people beyond that — fading into navy behind the text */
+  --band: min(56.25vw, 460px);
   width: 100vw;
   max-width: 100%;
-  padding: 48px 0;
+  padding: calc(var(--band) - 40px) 0 48px;
   background-color: var(--navy); /* same Brickface navy as the team section */
   color: #fff;
   position: relative;
   overflow-x: clip; /* keep the band from causing sideways scroll, but let the seal overhang the top edge */
+}
+.fin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--band);
+  background:
+    linear-gradient(180deg, rgba(1, 39, 74, 0) 0, rgba(1, 39, 74, 0) calc(100% - 120px), var(--navy) 100%),
+    url("/financing/financing.jpg") center 8% / cover no-repeat; /* faces sit near the top of the photo */
+  pointer-events: none;
+}
+.fin__inner {
+  position: relative;
+  z-index: 1;
 }
 /* mascot seal (used in #why-us) — brickface.com's treatment: tilted 9.9deg, 70% opacity,
    overhanging the section's top edge, desktop only. Needs a position:relative section. */
@@ -1517,38 +1536,41 @@ button {
 .fin__btn:hover svg {
   transform: translateX(3px);
 }
-.fin__media {
-  overflow: hidden;
-  border-radius: 28px;
-  aspect-ratio: 2 / 1;
-  box-shadow: 0 24px 50px rgba(60, 35, 10, 0.25);
-}
-.fin__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
-@media (min-width: 768px) {
+
+/* wide screens (room for text beside the photo): photo pinned right at full section height */
+@media (min-width: 1280px) {
   .fin {
-    padding: 64px 0;
+    /* the photo is 16:9 (2400x1350); at the section's height it is --img-w wide, pinned to the right */
+    --fin-h: 520px;
+    --img-w: calc(var(--fin-h) * 1.778);
+    display: flex;
+    align-items: center;
+    height: var(--fin-h);
+    padding: 0;
+    /* fade layer is sized and placed exactly like the photo, so the navy always blends into
+       the photo's own left edge, whatever the screen width */
+    background:
+      linear-gradient(90deg, var(--navy) 0%, rgba(1, 39, 74, 0.55) 14%, rgba(1, 39, 74, 0) 30%) right center / var(--img-w) 100% no-repeat,
+      url("/financing/financing.jpg") right center / var(--img-w) 100% no-repeat;
+    background-color: var(--navy);
+  }
+  .fin::before {
+    display: none; /* the photo is the section background here */
+  }
+  .fin__inner {
+    width: min(1256px, 100% - 48px);
+  }
+  .fin__body {
+    max-width: 520px;
   }
 }
 @media (min-width: 900px) {
-  .fin__inner {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 64px;
-  }
   .fin__title {
     font-size: 40px;
   }
 }
-@media (min-width: 1100px) {
-  .fin {
-    padding: 64px 0;
-  }
-}
+
 
 /* ---------- Case studies carousel (#case-studies) ---------- */
 .cs {
@@ -2824,6 +2846,36 @@ button {
     height: 36px;
   }
 }
+
+/* ===== Financing: photo as a 70vh, centred, full-width background =====
+   (overrides the earlier side-by-side / photo-band .fin rules above) */
+.fin {
+  display: flex;
+  align-items: flex-end;
+  height: auto;
+  min-height: 70vh; /* 70% of the earlier full-screen height; grows if the text needs more room */
+  padding: 0 0 56px;
+  background:
+    linear-gradient(0deg, rgba(1, 39, 74, 0.96) 0%, rgba(1, 39, 74, 0.75) 30%, rgba(1, 39, 74, 0) 60%),
+    url("/financing/financing.jpg") center center / cover no-repeat;
+  background-color: var(--navy);
+}
+.fin::before {
+  display: none;
+}
+@media (min-width: 900px) {
+  .fin {
+    align-items: center;
+    height: 70vh;
+    min-height: 460px; /* keep room for the text on short screens */
+    padding: 0;
+    background:
+      linear-gradient(90deg, rgba(1, 39, 74, 0.95) 0%, rgba(1, 39, 74, 0.85) 30%, rgba(1, 39, 74, 0.25) 55%, rgba(1, 39, 74, 0) 70%),
+      url("/financing/financing.jpg") center center / cover no-repeat;
+    background-color: var(--navy);
+  }
+}
+/* ===== end financing background ===== */
 
 @media (prefers-reduced-motion: reduce) {
   .sticker__ring {
