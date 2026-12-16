@@ -63,7 +63,10 @@ export default function QuoteForm({ id = "quote" }: QuoteFormProps) {
             <ClockIcon size={15} /> 24hr Response
           </li>
           <li>
-            <CheckSquareIcon size={15} /> 0% Financing Available
+            <CheckSquareIcon size={15} />
+            <span>
+              0% Financing<span className="qf-wide"> Available</span>
+            </span>
           </li>
         </ul>
       </div>
@@ -121,7 +124,9 @@ export default function QuoteForm({ id = "quote" }: QuoteFormProps) {
       </label>
 
       <button type="submit" className="qf__btn">
-        <span>Request Free Estimate Now</span>
+        <span>
+          Request Free Estimate<span className="qf-wide"> Now</span>
+        </span>
         <span className="qf__btn-icon">
           <ArrowRight size={18} />
         </span>

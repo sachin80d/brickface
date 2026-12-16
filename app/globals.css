@@ -2723,6 +2723,10 @@ button {
 
 /* smaller screens: compact quote form so it fits on a phone screen without long scrolling */
 @media (max-width: 1099px) {
+  /* shorter wording: "0% Financing", "Request Free Estimate" */
+  .qf-wide {
+    display: none;
+  }
   .qf {
     padding: 18px 16px;
   }
