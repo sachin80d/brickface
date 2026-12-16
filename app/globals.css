@@ -2677,6 +2677,49 @@ button {
   }
 }
 
+/* smaller screens: more compact service pills and rating lines in the hero */
+@media (max-width: 1099px) {
+  .tabs {
+    gap: 6px;
+  }
+  .tabs__tab {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+  .hero__proof {
+    gap: 6px;
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .hero__proof li {
+    gap: 8px;
+  }
+  /* icons are sized in the markup; scale them down here */
+  .hero__proof .proof-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .hero__proof .stars__star {
+    width: 15px !important; /* overrides the inline size set by StarRating */
+    height: 15px !important;
+  }
+  .hero__proof .stars__star svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hero__phone {
+    gap: 6px;
+    margin-top: 14px;
+    padding: 7px 16px;
+    font-size: 14px;
+  }
+  .hero__phone svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sticker__ring {
     animation: none;

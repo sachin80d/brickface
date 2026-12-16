@@ -125,6 +125,10 @@ export const heroServiceLinks = [
   { label: "Siding", href: `${BASE}/siding` },
   { label: "Roofing", href: `${BASE}/roofing` },
   { label: "Windows", href: `${BASE}/windows` },
+  { label: "Gutters", href: `${BASE}/gutters` },
+  { label: "Resurfacing", href: `${BASE}/resurfacing` },
+  { label: "House Painting", href: `${BASE}/house-painting` },
+  { label: "Commercial", href: `${BASE}/commercial` },
 ];
 
 /** Service Type options from the brickface.com quote form. */

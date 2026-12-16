@@ -10,12 +10,9 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    // Switch to the solid (translucent black) header once the user has scrolled
-    // past half of the hero; fall back to half the viewport if there's no hero.
+    // Switch to the solid (translucent black) header once the user has scrolled past 20vh.
     const onScroll = () => {
-      const hero = document.querySelector<HTMLElement>(".hero");
-      const threshold = (hero ? hero.offsetHeight : window.innerHeight) / 2;
-      setScrolled(window.scrollY > threshold);
+      setScrolled(window.scrollY > window.innerHeight * 0.2);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
